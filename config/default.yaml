@@ -1,0 +1,65 @@
+system:
+  store_id: demo_store
+  niche: giftable home office productivity accessories
+  mode: simulation
+  data_dir: data
+  min_margin_percent: 35
+  max_products_per_run: 5
+  schedule_cron: "17 2 * * *"
+
+sources:
+  tiktok:
+    enabled: true
+    mode: simulation
+    hashtags: ["tiktokmademebuyit", "amazonfinds", "etsyfinds", "desksetup", "giftideas"]
+    # Prefer official APIs or creator-approved exports. Browser automation is opt-in and must respect terms/robots.
+    browser_scrape_enabled: false
+  etsy:
+    enabled: true
+    mode: simulation
+    niches: ["desk accessory", "productivity gift", "custom organizer"]
+    api_base_url: "https://openapi.etsy.com/v3"
+  extra_platforms:
+    - name: shopify
+      enabled: false
+    - name: woocommerce
+      enabled: false
+
+profitability:
+  platform_fee_percent: 6.5
+  payment_fee_percent: 3.0
+  payment_fixed_fee: 0.25
+  listing_fee: 0.20
+  target_refund_rate_percent: 3
+  minimum_net_profit: 5.00
+  ab_test:
+    enabled: true
+    variants_per_listing: 2
+
+content:
+  brand_voice: "energetic, specific, proof-driven, helpful"
+  image_backend: local_placeholder
+  video_backend: local_template
+  tts_backend: local_text_manifest
+  ugc_principles:
+    - hook in first 2 seconds
+    - show the problem before the product
+    - use hands-in-frame or creator POV direction
+    - include social proof and quantified benefits where known
+    - end with one clear CTA
+  listicle_formats:
+    - "3 reasons {{ product_name }} keeps your desk calmer"
+    - "5 tiny upgrades that make work feel easier"
+
+listing:
+  primary_platform: etsy
+  dry_run: true
+  auto_publish: false
+  require_quality_score: 0.78
+  fulfillment_mode: print_on_demand_or_supplier
+  supplier_exports_dir: data/outbox/supplier_exports
+
+monitoring:
+  log_level: INFO
+  metrics_file: data/metrics/events.jsonl
+  dashboard_port: 8501
