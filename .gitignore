@@ -1,0 +1,19 @@
+# Runtime state and generated autonomous agent outputs
+data/inbox/*
+data/outbox/*
+data/metrics/*
+data/logs/*
+data/assets/*
+data/research/*
+data/listings/*
+!data/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Local secrets/config
+config/local.yaml
